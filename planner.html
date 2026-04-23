@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Plan</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.gradient-bg {
+    background: linear-gradient(135deg, #2051b5, #8964d5);
+}
+</style>
+
+</head>
+
+<body class="gradient-bg min-h-screen flex items-center justify-center">
+
+<div class="bg-white/10 backdrop-blur-xl p-10 rounded-3xl w-full max-w-lg shadow-xl text-white">
+
+<h2 class="text-3xl font-bold mb-6 text-center">Create Your Plan</h2>
+
+{% if error %}
+<div class="bg-red-500/20 p-3 rounded mb-4">{{ error }}</div>
+{% endif %}
+
+<form action="/generate" method="POST" class="space-y-6">
+
+    <textarea name="syllabus" required
+        placeholder="Arrays, Linked List, Trees"
+        class="w-full p-3 rounded-xl bg-white/10 text-white"></textarea>
+
+    <input type="date" name="exam_date" required
+        class="w-full p-3 rounded-xl bg-white/10 text-white">
+
+    <button type="submit"
+        class="w-full bg-gradient-to-r from-pink-500 to-purple-500 py-3 rounded-xl hover:scale-105 transition">
+          Generate Plan
+    </button>
+
+</form>
+
+<a href="/" class="block text-center mt-6 text-gray-300 hover:text-white">
+    ← Back to Home
+</a>
+
+
+</div>
+
+</body>
+</html>
